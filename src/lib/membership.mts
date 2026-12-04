@@ -20,7 +20,7 @@ export interface Member {
   status?: string
   GDPR?: boolean
   smallboats?: boolean
-  youngermember?: boolean
+  younger_member?: boolean
   primary?: boolean
   postcode?: string
   area?: string
@@ -59,7 +59,7 @@ export function areaAbbreviation(value: string | undefined) {
 const MEMBER_QUERY = gql(`query members($members: [Int]!) {
   members(members: $members) {
       salutation firstname lastname member id GDPR 
-      smallboats youngermember status telephone mobile area town
+      smallboats younger_member status telephone mobile area town
       interests email primary
       postcode type payment address country yob start
   }

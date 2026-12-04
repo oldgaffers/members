@@ -146,7 +146,7 @@ export default function VoyageCard({ voyage }: VoyageCardProps) {
     function handleSubmit(from: string, fromEmail: string) {
         setOpen(false);
         const data = interestEmail(from, fromEmail, user, voyage);
-        postGeneralEnquiry('public', 'contact', data)
+        postGeneralEnquiry('public', 'voyage', data)
             .then((/*response*/) => {
                 // console.log(response)
                 setSnackBarOpen(true);
