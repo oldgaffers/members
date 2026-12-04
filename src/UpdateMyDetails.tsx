@@ -60,7 +60,7 @@ function CustomTabPanel(props: PropsWithChildren<CustomTabPanelProps>) {
   );
 }
 
-function toHtml(d: Member | string | undefined) {
+export function toHtml(d: Member | string | undefined) {
   if (!d) {
     return '';
   }
@@ -92,7 +92,7 @@ function toHtml(d: Member | string | undefined) {
 `;
 }
 
-function MyDetails() {
+export function MyDetails() {
   const [openContact, setOpenContact] = useState(false);
   const [snackBarOpen, setSnackBarOpen] = useState(false);
   const [members, setMembers] = useState<Member[]>([]);
@@ -123,11 +123,9 @@ function MyDetails() {
   }
 
   if (members.length === 0) {
-    if (memberResult?.data) {
-      const m: Member[] = (memberResult.data as { members: Member[] }).members;
-      setMembers(m);
-      setMyRecord((m).find((i: { id: any; }) => i.id === id));
-    }
+    const m: Member[] = (memberResult.data as { members: Member[] }).members;
+    setMembers(m);
+    setMyRecord((m).find((i: { id: any; }) => i.id === id));
   }
 
   const handleTabChange = (_event: any, newValue: SetStateAction<number>) => {

@@ -34,7 +34,7 @@ function MembershipStart({ user }: { user: any }) {
   return "We don't have a record of when you joined.";
 }
 
-function unfunded(areas: { label: string; value: string; funded: boolean; }[]) {
+export function unfunded(areas: { label: string; value: string; funded: boolean; }[]) {
   const most = areas.filter((a) => !a.funded);
   if (most.length === 1) return most[0].label;
   const last = most.pop();

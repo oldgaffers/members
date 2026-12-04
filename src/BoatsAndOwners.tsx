@@ -11,7 +11,7 @@ import { distanceFormatter, distanceInNM } from './lib/utils.mts';
 import RoleRestricted from './RoleRestricted';
 import { ContactHelper } from './Contact';
 
-function CustomToolbar() {
+export function CustomToolbar() {
   const options: GridCsvExportOptions = {
     fields: ['name', 'oga_no', 'owners', 'home_port', 'area', 'generic_type', 'updated_at'],
     fileName: 'ogaboats',
@@ -27,22 +27,22 @@ function CustomToolbar() {
   );
 }
 
-function CustomNoRowsOverlay() {
+export function CustomNoRowsOverlay() {
   return <Box marginTop={2} textAlign='center'>Please Wait</Box>
 }
 
-function renderBoat(params: GridRenderCellParams<Boat, any, any, GridTreeNodeWithRender>) {
+export function renderBoat(params: GridRenderCellParams<Boat, any, any, GridTreeNodeWithRender>) {
   return (<Typography variant="body2" fontStyle="italic">{params.value}</Typography>);
 }
 
-function gotoboatregister(params: GridRowParams<Boat>) {
+export function gotoboatregister(params: GridRowParams<Boat>) {
   window.open(boatUrl(params.row.oga_no, {
     origin: '',
     pathname: ''
   }), '_blank');
 }
 
-const columns = (
+export const columns = (
   hire: boolean,
   crewWanted: boolean,
   showContactButton: boolean,
@@ -103,8 +103,8 @@ const columns = (
       field: 'actions',
       type: 'actions',
       getActions: (params) => [
-        <GridActionsCellItem icon={<ReadMoreIcon />} onClick={() => gotoboatregister(params)} label="more" />,
-        <GridActionsCellItem icon={<MailIcon />} onClick={() => onContact(params)} label="contact" />,
+        <GridActionsCellItem key="register" icon={<ReadMoreIcon />} onClick={() => gotoboatregister(params)} label="more" />,
+        <GridActionsCellItem key="contact" icon={<MailIcon />} onClick={() => onContact(params)} label="contact" />,
       ]
     });
   } else {
@@ -113,7 +113,7 @@ const columns = (
       field: 'actions',
       type: 'actions',
       getActions: (params) => [
-        <GridActionsCellItem icon={<ReadMoreIcon />} onClick={() => onContact(params)} label="more" />,
+        <GridActionsCellItem key="more" icon={<ReadMoreIcon />} onClick={() => onContact(params)} label="more" />,
       ]
     });
   }
