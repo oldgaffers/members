@@ -14,7 +14,7 @@ import Welcome from "./Welcome";
 // send the email with the members as bcc and the organiser as from
 // return the crews object which will include that they have been invited
 // in the future, we need to support non-member crew.
-async function processCrewInvitations(voyage: Voyage, invited: Member[], organiser: User): Promise<any[]> {
+export async function processCrewInvitations(voyage: Voyage, invited: Member[], organiser: User): Promise<any[]> {
   const organiserName = `${organiser.given_name} ${organiser.family_name}`;
   const message = voyageInvitationBody(voyage, organiserName, organiser.email ?? '');
   const invitedEmails = invited.map((m) => `${m.firstname} ${m.lastname} <${m.email}>`);
@@ -36,7 +36,7 @@ async function processCrewInvitations(voyage: Voyage, invited: Member[], organis
   }));
 }
 
-async function createOrUpdateVoyage(voyage: Voyage, getAccessTokenSilently: Function) {
+export async function createOrUpdateVoyage(voyage: Voyage, getAccessTokenSilently: Function) {
   if (voyage.visibility === 'public') {
     postScopedData('public', 'voyage', voyage).then(
       (answer: any) => console.log(answer),

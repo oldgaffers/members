@@ -17,7 +17,7 @@ interface BoatLocation {
     source: string
 }
 
-function port() {
+export function port() {
     return L.icon({
         iconUrl: `https://oldgaffers.github.io/boatregister//images/anchor.png`,
         shadowUrl: 'https://oldgaffers.github.io/boatregister//images/shadow-anchor.png',
@@ -29,7 +29,7 @@ function port() {
     });
 }
 
-function gaffer(colour: string) {
+export function gaffer(colour: string) {
     return L.icon({
         iconUrl: `https://oldgaffers.github.io/boatregister//images/gaffer-${colour}.png`,
         shadowUrl: 'https://oldgaffers.github.io/boatregister//images/shadow-gaffer.png',
@@ -41,7 +41,7 @@ function gaffer(colour: string) {
     });
 }
 
-function BoatMarker({ boat }: { boat: { location: BoatLocation, oga_no: number, name: string} }) {
+export function BoatMarker({ boat }: { boat: { location: BoatLocation, oga_no: number, name: string} }) {
 
     const { latitude, longitude, timestamp, source } = boat.location;
     const age = (new Date()).getTime() - (new Date(timestamp)).getTime()
@@ -64,7 +64,7 @@ function BoatMarker({ boat }: { boat: { location: BoatLocation, oga_no: number, 
     </Marker>;
 }
 
-function BoatMarkers({ entries }: { entries: any[] }) {
+export function BoatMarkers({ entries }: { entries: any[] }) {
     // const map = useMap()
     // const oms = new OverlappingMarkerSpiderfier(map);
 

@@ -12,7 +12,7 @@ type ContactDialogProps = {
     onCancel: Function
 }
 
-function ContactDialog({
+export function ContactDialog({
     open,
     onSend,
     onCancel,

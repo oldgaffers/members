@@ -15,7 +15,7 @@ declare global {
   interface Window { markers: { latitude: number; longitude: number; icon: string; name: string; }[]; }
 }
 
-function handleDivs() {
+export function handleDivs() {
   const body = document.getElementsByTagName('body').item(0);
   if (!body) throw new Error('No body element found');
   const alldivs = body.getElementsByTagName('div');
@@ -66,7 +66,7 @@ function handleDivs() {
 }
 // convert paragraph elements with <<xxxx>> to divs so that we can nest p and divs inside them
 // we need this because most editors don't have html access.
-function handleParagraphs() {
+export function handleParagraphs() {
   const allparas = document.getElementsByTagName('p');
   for (let i = 0; i < allparas.length; i++) {
     const p = allparas.item(i);
