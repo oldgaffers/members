@@ -142,19 +142,3 @@ export async function getFilterable() {
   }
   return [];
 }
-
-export async function geolocateGeonames(place: string) {
-  const p = new URLSearchParams();
-  p.append('username', 'oga_boatregister');
-  p.append('country', 'uk');
-  p.append('country', 'ie');
-  p.append('name', place);
-  const r = await fetch(`https://secure.geonames.org/searchJSON?${p}`);
-  if (r.ok) {
-    return r.json();
-  }
-}
-
-export async function getUploadCredentials() {
-  return (await fetch(`${api}/${stage}/upload_credentials`)).json();
-}

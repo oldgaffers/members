@@ -22,9 +22,7 @@ import {
   getFilterable,
   getIsMember,
   getScopedData,
-  getUploadCredentials,
   geolocate,
-  geolocateGeonames,
   boatUrl,
   boatsWithHomeLocation,
   postGeneralEnquiry,
@@ -186,7 +184,6 @@ describe('boat register API helpers', () => {
     await expect(getScopedData('public', 'record')).resolves.toEqual([]);
     await expect(getFilterable()).resolves.toEqual([{ id: 2 }]);
     await expect(getFilterable()).resolves.toEqual([]);
-    await expect(getUploadCredentials()).resolves.toEqual({ username: 'oga' });
 
     expect(fetchMock.mock.calls[0][1].headers).toEqual({ 'content-type': 'application/json' });
     expect(fetchMock.mock.calls[1][1].headers.Authorization).toBe('Bearer token');
@@ -195,7 +192,6 @@ describe('boat register API helpers', () => {
 
   test('queries Geonames and enriches boats with matching locations', async () => {
     const fetchMock = vi.fn()
-      .mockResolvedValueOnce(response({ lat: 51, lng: -1 }))
       .mockResolvedValueOnce(response([
         { oga_no: 1, home_port: 'Harbor' },
         { oga_no: 2, home_port: 'Lost' },
@@ -206,8 +202,6 @@ describe('boat register API helpers', () => {
       .mockResolvedValueOnce(response({ message: 'not found' }));
     vi.stubGlobal('fetch', fetchMock);
 
-    const url = await geolocateGeonames('Harbor');
-    expect(url).toEqual({ lat: 51, lng: -1 });
     const boats = await boatsWithHomeLocation();
     expect(boats).toEqual([
       { oga_no: 1, home_port: 'Harbor', crewing: true, home_location: { lat: 51, lng: -1 } },
