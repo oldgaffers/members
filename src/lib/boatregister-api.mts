@@ -17,7 +17,7 @@ const stage = 'default';
 // TODO roll this function into something in github.
 export async function getIsMember(email: string, accessToken: string) {
   return (await fetch(
-    `https://5swyv5ett6lo7zhnimjxb4bzru0ssrdt.lambda-url.eu-west-1.on.aws/?email=${email}`,
+    `${api}/${stage}/public/member?email=${email}`,
     {
       method: 'GET',
       headers: {
