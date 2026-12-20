@@ -27,7 +27,7 @@ function CustomToolbar() {
   return (
 <Toolbar>
   <ToolbarButton />
-</Toolbar>;
+</Toolbar>
 {/*
     <GridToolbarContainer>
       <GridToolbarFilterButton/>
