@@ -1,5 +1,6 @@
 import Typography from '@mui/material/Typography';
 import { DataGrid, GridColDef, GridRenderCellParams, GridToolbarContainer, GridToolbarExport, GridToolbarFilterButton, GridTreeNodeWithRender, GridCsvExportOptions, GridActionsCellItem, GridRowParams } from '@mui/x-data-grid';
+import { Toolbar, ToolbarButton } from '@mui/x-data-grid';
 // import Contact from './Contact';
 import MailIcon from "@mui/icons-material/Mail";
 import { Member, areaAbbreviation } from './lib/membership.mts';
@@ -24,12 +25,17 @@ function CustomToolbar() {
     utf8WithBom: true, // navigator.platform.toUpperCase().indexOf('WIN') >= 0,
   };
   return (
+<Toolbar>
+  <ToolbarButton />
+</Toolbar>;
+{/*
     <GridToolbarContainer>
       <GridToolbarFilterButton/>
       {<RoleRestricted role='editor'>
         <GridToolbarExport csvOptions={options}/>
       </RoleRestricted>}
     </GridToolbarContainer>
+*/}
   );
 }
 
