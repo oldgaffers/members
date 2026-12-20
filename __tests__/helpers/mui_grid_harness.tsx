@@ -7,7 +7,7 @@ export const resetGridState = () => {
 };
 
 export const Toolbar = ({ children }: any) => <div>{children}</div>;
-export const ToolbarButton = ({ children }: any) => <div>{children}</div>;
+export const ToolbarButton = () => <button type="button">filter</button>;
 export const GridToolbarContainer = ({ children }: any) => <div>{children}</div>;
 export const GridToolbarFilterButton = () => <button type="button">filter</button>;
 export const GridToolbarExport = ({ csvOptions }: any) => (
