@@ -68,7 +68,7 @@ export default function BoatList({ places }: { places: any[] }) {
 
     return <>
         <Stack direction="row">
-            <Typography marginTop={2} marginRight={1}>Choose from a range of locations to sort boats by proximity.</Typography>
+            <Typography sx={{ t: 2, l: 1 }}>Choose from a range of locations to sort boats by proximity.</Typography>
             <Autocomplete
                 disablePortal
                 sx={{ width: 300 }}
@@ -77,9 +77,7 @@ export default function BoatList({ places }: { places: any[] }) {
                 onChange={(_e, value) => setDistanceFrom(value ?? undefined)}
             />
             <Typography
-                marginLeft='1em'
-                marginTop='auto'
-                marginBottom='auto'
+                sx={{ l: 1 }}
             >Location data for home ports is provided by GeoNames.org and Google.</Typography>
         </Stack>
         <Typography>Is your Home Port wrongly placed or not found? Contact the Boat Register Editors.</Typography>
