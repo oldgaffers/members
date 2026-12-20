@@ -33,10 +33,10 @@ export function VoyageCards() {
     sortedVoyages.sort((a, b) => a.start.localeCompare(b.start) );
     
     return (
-        <Box overflow='auto' minWidth='50vw' maxWidth='85vw'>
+        <Box sx={{ overflow: 'auto', minWidth: '50vw', maxWidth: '85vw' }}>
             <Grid container spacing={2}>
                 {sortedVoyages.map((voyage, index) =>
-                    <Grid key={index} size={4} minWidth={300}>
+                    <Grid key={index} size={4} sx={{ minWidth: 300 }}>
                         <VoyageCard key={index} voyage={voyage} />
                     </Grid>
                 )}

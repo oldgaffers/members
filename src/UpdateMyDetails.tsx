@@ -188,7 +188,7 @@ export function MyDetails() {
   }
 
   return (
-    <Stack spacing={1} width='90vw'>
+    <Stack spacing={1} sx={{ width: '90vw' }}>
       <Box sx={{ border: 5, borderColor: '#DEEAFD', background: '#DEEAFD' }}>
         <Tabs
           value={tab}

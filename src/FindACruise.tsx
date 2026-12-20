@@ -37,14 +37,14 @@ function Intro() {
 export default function FindACruise() {
   return (
     <Stack spacing={1}>
-      <Box width={100} minWidth={200}>
+      <Box sx={{ width: 100, minWidth: 200 }}>
       <LoginButton />
       <Welcome />
       </Box>
       <Typography>Looking for cruising or racing adventures?</Typography>
       <Intro />
       <AYearOfEvents />
-      <Box border={1}>
+      <Box sx={{ border: 1 }}>
         <Accordion defaultExpanded={false}>
           <AccordionSummary expandIcon={<ExpandCircleDownIcon />}>
             <Typography>click the arrow to see all the voyages as cards</Typography>

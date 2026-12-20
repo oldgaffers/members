@@ -101,7 +101,7 @@ export default function Interests({ user, members, onChange }: InterestsProps) {
       <Typography>
         Your postal address is recorded as
       </Typography>
-      <Stack paddingLeft={2}>
+      <Stack sx={{ paddingLeft: 2 }}>
         <Typography>
           {user.salutation}
           {' '}

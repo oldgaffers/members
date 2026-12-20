@@ -85,7 +85,7 @@ export function CrewCards({
   };
 
   return (
-    <Box overflow='auto' minWidth='50vw' maxWidth='85vw' >
+    <Box sx={{ overflow: 'auto', minWidth: '50vw', maxWidth: '85vw' }} >
       <Stack direction='row'>{membersPlusGuests.map((m) => <CrewCard
         key={m.id}
         goldId={m.id}
