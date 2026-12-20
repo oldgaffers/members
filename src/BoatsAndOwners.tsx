@@ -28,11 +28,11 @@ export function CustomToolbar() {
 }
 
 export function CustomNoRowsOverlay() {
-  return <Box marginTop={2} textAlign='center'>Please Wait</Box>
+  return <Box sx={{ marginTop: 2, textAlign: 'center' }}>Please Wait</Box>
 }
 
 export function renderBoat(params: GridRenderCellParams<Boat, any, any, GridTreeNodeWithRender>) {
-  return (<Typography variant="body2" fontStyle="italic">{params.value}</Typography>);
+  return (<Typography variant="body2" sx={{ fontStyle: 'italic' }}>{params.value}</Typography>);
 }
 
 export function gotoboatregister(params: GridRowParams<Boat>) {

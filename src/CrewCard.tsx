@@ -101,7 +101,7 @@ export default function CrewCard({
 
     return (
         <Card sx={{ maxWidth: 345, minWidth: 250 }}>
-            <Stack direction='column' justifyContent='space-between' height='100%'>
+            <Stack direction='column' sx={{ justifyContent: 'space-between', height: '100%' }}>
                 <Stack direction='column'>
                     <EditableCardImage
                         editEnabled={editEnabled}
@@ -114,7 +114,7 @@ export default function CrewCard({
                         email={email ?? ''}
                     />
                     <CardContent>
-                        <Stack direction='row' justifyContent='space-between'>
+                        <Stack direction='row' sx={{ justifyContent: 'space-between' }}>
                             <Typography variant="h6">
                                 {name}
                             </Typography>

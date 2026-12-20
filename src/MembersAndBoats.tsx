@@ -38,7 +38,7 @@ function areaFormatter(params: GridRenderCellParams<any, any, any, GridTreeNodeW
   if (others.length > 0) {
     return (
       <>
-        <Typography variant="body2" fontWeight="bold">{area}</Typography>
+        <Typography variant="body2" sx={{ fontWeight: 'bold' }}>{area}</Typography>
         <Typography variant="body2">
           ,
           {others.join(',')}
@@ -64,11 +64,11 @@ export default function MembersAndBoats({
   }
 
   function renderBoat(params: GridRenderCellParams<Boat, any, any, GridTreeNodeWithRender>) {
-    return (<Typography variant="body2" fontStyle="italic">{params.value}</Typography>);
+    return (<Typography variant="body2" sx={{ fontStyle: 'italic' }}>{params.value}</Typography>);
   }
 
   function renderLastname(params: GridRenderCellParams<any, any, any, GridTreeNodeWithRender>) {
-    return (<Typography variant="body2" fontWeight="bold">{params.value}</Typography>);
+    return (<Typography variant="body2" sx={{ fontWeight: 'bold' }}>{params.value}</Typography>);
   }
 
   function onContact(params: GridRowParams<any>) {
@@ -135,7 +135,7 @@ export default function MembersAndBoats({
 			columns.push({ field: 'status', headerName: 'Status', type: 'boolean', minWidth: 70, flex: 0.5 });
   }
   return (
-    <Box height='100%'>
+    <Box sx={{ height: '100%' }}>
       <Box>
         <DataGrid
           rows={members2}

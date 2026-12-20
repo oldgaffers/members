@@ -140,12 +140,12 @@ export default function EventForm({ onCreate }: EventFormProps) {
     <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="en-gb">
       <Box
         ref={ref}
-        width="100%"
-        border={1}
-        component="form"
         sx={{
+          width: '100%',
+          border: 1,
           '& > :not(style)': { m: 1 },
         }}
+        component="form"
         noValidate
         autoComplete="off"
       >
@@ -249,7 +249,7 @@ export default function EventForm({ onCreate }: EventFormProps) {
             </FormControl>
           </Grid>
           <Grid size={12}>
-            <Typography component="span" marginRight={1}>
+            <Typography component="span" sx={{ marginRight: 1 }}>
               {placesToVisit()}
             </Typography>
             <Button variant="contained" onClick={() => setOpen(true)}>Choose on a Map</Button>

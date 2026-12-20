@@ -78,9 +78,9 @@ export default function LocationPicker({ open, data, onCancel, onClose }: Locati
           />
           <MapComponent data={markers} onChangeMarkers={(m: LatLng[]) => setMarkers(m)} />
         </MapContainer>
-        <Typography marginLeft={1}>Click on the map to add places you may visit, including your home port.</Typography>
-        <Typography marginLeft={1}>Click on a marker if you want to remove it.</Typography>
-        <Typography marginLeft={1}>You can pan and zoom the map to make things easier.</Typography>
+        <Typography sx={{ marginLeft: 1 }}>Click on the map to add places you may visit, including your home port.</Typography>
+        <Typography sx={{ marginLeft: 1 }}>Click on a marker if you want to remove it.</Typography>
+        <Typography sx={{ marginLeft: 1 }}>You can pan and zoom the map to make things easier.</Typography>
         <DialogActions>
           <Button onClick={() => onCancel()}>Cancel</Button>
           <Button onClick={() => onClose(markers)}>Close</Button>

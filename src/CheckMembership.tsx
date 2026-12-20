@@ -20,7 +20,7 @@ export default function CheckMembership() {
 
     if (!found) {
         return (
-            <Stack direction="row" spacing={2} alignItems="center">
+            <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
                 <CircularProgress />
                 <Typography>Please wait while we check</Typography>
             </Stack>
@@ -33,7 +33,7 @@ export default function CheckMembership() {
                     Good news! We have found your membership record.
                     We are currently updating our records to link your login with your membership.
                     Please log out and log in again
-                    <Box fontWeight='fontWeightBold' display='inline'> in a few minutes </Box>
+                    <Box sx={{ fontWeight: 'fontWeightBold', display: 'inline' }}> in a few minutes </Box>
                     to refresh your account.
                 </Typography >
             </>

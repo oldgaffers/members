@@ -23,7 +23,7 @@ export default function Welcome() {
         return <Typography variant="h6">Hi{' '}{user.name}.</Typography>;
     }
     return (
-        <Stack marginTop={2} marginBottom={2} spacing={2}>
+        <Stack sx={{ marginTop: 2, marginBottom: 2 }} spacing={2}>
             <Typography>
                 Sorry {user?.given_name ?? ''}, we didn't manage to associate your login with a member.
             </Typography>
