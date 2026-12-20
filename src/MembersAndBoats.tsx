@@ -28,17 +28,16 @@ function CustomToolbar() {
 <Toolbar>
   <ToolbarButton />
 </Toolbar>
-{/*
+  );
+}
+/*
     <GridToolbarContainer>
       <GridToolbarFilterButton/>
       {<RoleRestricted role='editor'>
         <GridToolbarExport csvOptions={options}/>
       </RoleRestricted>}
     </GridToolbarContainer>
-*/}
-  );
-}
-
+*/
 function areaFormatter(params: GridRenderCellParams<any, any, any, GridTreeNodeWithRender>) {
   const [area, ...others] = params.value.split(',');
   if (others.length > 0) {
