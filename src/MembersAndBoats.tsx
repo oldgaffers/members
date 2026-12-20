@@ -1,8 +1,7 @@
 import Typography from '@mui/material/Typography';
-import { DataGrid, GridColDef, GridRenderCellParams,
-// GridToolbarContainer, GridToolbarExport, GridToolbarFilterButton, GridCsvExportOptions,
+import { DataGrid, GridColDef, GridRenderCellParams, GridToolbarContainer, GridToolbarExport, GridToolbarFilterButton, GridCsvExportOptions,
  GridTreeNodeWithRender, GridActionsCellItem, GridRowParams } from '@mui/x-data-grid';
-import { Toolbar, ToolbarButton } from '@mui/x-data-grid';
+// import { Toolbar, ToolbarButton } from '@mui/x-data-grid';
 // import Contact from './Contact';
 import MailIcon from "@mui/icons-material/Mail";
 import { Member, areaAbbreviation } from './lib/membership.mts';
@@ -22,13 +21,6 @@ type MembersAndBoatsProps = {
 
 function CustomToolbar() {
   return (
-<Toolbar>
-  <ToolbarButton />
-</Toolbar>
-  );
-}
-/*
-
 const options: GridCsvExportOptions = {
     fields: ['lastname', 'name', 'member', 'telephone', 'town', 'boat', 'area', 'smallboats', 'younger_member'],
     fileName: 'ogamembers',
@@ -41,7 +33,10 @@ const options: GridCsvExportOptions = {
         <GridToolbarExport csvOptions={options}/>
       </RoleRestricted>}
     </GridToolbarContainer>
-*/
+
+  );
+}
+
 function areaFormatter(params: GridRenderCellParams<any, any, any, GridTreeNodeWithRender>) {
   const [area, ...others] = params.value.split(',');
   if (others.length > 0) {
