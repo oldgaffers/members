@@ -21,17 +21,17 @@ type MembersAndBoatsProps = {
 
 function CustomToolbar() {
   return (
-const options: GridCsvExportOptions = {
-    fields: ['lastname', 'name', 'member', 'telephone', 'town', 'boat', 'area', 'smallboats', 'younger_member'],
-    fileName: 'ogamembers',
-    utf8WithBom: true, // navigator.platform.toUpperCase().indexOf('WIN') >= 0,
-  };
-
     <GridToolbarContainer>
       <GridToolbarFilterButton/>
-      {<RoleRestricted role='editor'>
-        <GridToolbarExport csvOptions={options}/>
-      </RoleRestricted>}
+       <RoleRestricted role='editor'>
+        <GridToolbarExport csvOptions={
+        {
+          fields: ['lastname', 'name', 'member', 'telephone', 'town', 'boat', 'area', 'smallboats', 'younger_member'],
+          fileName: 'ogamembers',
+          utf8WithBom: true, // navigator.platform.toUpperCase().indexOf('WIN') >= 0,
+         }
+        }/>
+      </RoleRestricted>
     </GridToolbarContainer>
 
   );
