@@ -114,6 +114,10 @@ export function distanceFormatter(value: number, unit: string = 'nm'): string {
   return `${value} ${unit}`;
 }
 
+export function distanceFormatterNm(value: number): string {
+  return distanceFormatter(value, 'nm');
+}
+
 export function distanceFormatterKm(value: number): string {
   return distanceFormatter(value, 'km');
 }
