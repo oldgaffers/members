@@ -103,7 +103,7 @@ export default function BoatsAndOwners({
   boats = [],
   proximityTo,
   allowExports = false,
-}: { boats: Boat[], proximityTo?: { lat: number, lng: number }, allowExports: boolean}) {
+}: { boats: Boat[], proximityTo?: { lat: number, lng: number }, allowExports?: boolean}) {
   const [cellModesModel, setCellModesModel] = useState({});
   const [open, setOpen] = useState(false);
   const [contact, setContact] = useState<number>(0);
