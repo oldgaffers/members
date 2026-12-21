@@ -173,7 +173,6 @@ export default function BoatsAndOwners({
         rows={boats}
         columns={columns(false, false, true, proximityTo, handleContact)}
         showToolbar
-        loading
         slotProps={{
           root: {
             onCopy: (event) => {
