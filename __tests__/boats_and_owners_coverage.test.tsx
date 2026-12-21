@@ -95,6 +95,18 @@ describe('BoatsAndOwners pure helpers', () => {
     expect(screen.getByText('Ada')).toBeInTheDocument();
 
   });
+  test('prevents the datagrid root copy event', () => {
+    render(<MembersAndBoats members={[]} boats={[]} />);
+    const event = {
+      preventDefault: vi.fn(),
+      stopPropagation: vi.fn(),
+    };
+
+    gridState.props.slotProps.root.onCopy(event);
+
+    expect(event.preventDefault).toHaveBeenCalledOnce();
+    expect(event.stopPropagation).toHaveBeenCalledOnce();
+  });
 
   test('builds base columns and proximity, hire, crew, and action variants', () => {
     const proximity = { lat: 51, lng: -1 };
