@@ -43,7 +43,7 @@ vi.mock('../src/lib/membership.mts', () => ({
 
 vi.mock('../src/lib/utils.mts', () => ({
   UNKNOWN_DISTANCE: 99999,
-  distanceFormatter: helpers.distanceFormatter,
+  distanceFormatterNm: helpers.distanceFormatterNm,
 }));
 
 import MembersAndBoats from '../src/MembersAndBoats';
