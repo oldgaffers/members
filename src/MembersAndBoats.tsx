@@ -1,12 +1,13 @@
 import Typography from '@mui/material/Typography';
-import { DataGrid, GridColDef, GridRenderCellParams, GridToolbarContainer, GridToolbarExport, GridToolbarFilterButton,
+import { DataGrid, GridColDef, GridRenderCellParams,
+ // GridToolbarContainer, GridToolbarExport, GridToolbarFilterButton,
  GridTreeNodeWithRender, GridActionsCellItem, GridRowParams } from '@mui/x-data-grid';
 // import Contact from './Contact';
 import MailIcon from "@mui/icons-material/Mail";
 import { Member, areaAbbreviation } from './lib/membership.mts';
 import { Boat } from './lib/boatregister-api.mts';
 import { distanceFormatterNm } from './lib/utils.mts';
-import RoleRestricted from './RoleRestricted';
+// import RoleRestricted from './RoleRestricted';
 import { Box } from '@mui/material';
 import { ContactHelper } from './Contact';
 import { useState } from 'react';
@@ -151,9 +152,9 @@ export default function MembersAndBoats({
                 utf8WithBom: true,
               },
               printOptions: { disableToolbarButton: true },
-              clipboardOptions: { disableToolbarButton: true },
             },
           }}
+          clipboardOptions: { disableToolbarButton: true },
           autoHeight
           initialState={{
             columns: {
