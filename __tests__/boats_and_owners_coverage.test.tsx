@@ -96,7 +96,7 @@ describe('BoatsAndOwners pure helpers', () => {
 
   });
   test('prevents the datagrid root copy event', () => {
-    render(<MembersAndBoats members={[]} boats={[]} />);
+    render(<BoatsAndOwners members={[]} boats={[]} />);
     const event = {
       preventDefault: vi.fn(),
       stopPropagation: vi.fn(),
