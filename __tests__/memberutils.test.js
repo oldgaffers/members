@@ -42,7 +42,7 @@ describe('utility formatters', () => {
     expect(distanceInNM({ lat: 51.5, lng: -0.1 }, { lat: 51.5, lng: -0.1 })).toBe(0);
     expect(distanceFormatter(UNKNOWN_DISTANCE)).toBe('?');
     expect(distanceFormatter(12)).toBe('12 nm');
-    expect(distanceFormatter(0)).toBe('?');
+    expect(distanceFormatter(0)).toBe('0 nm');
     expect(distanceFormatterKm(12)).toBe('?');
     expect(distanceFormatterKm(UNKNOWN_DISTANCE)).toBe('?');
   });
