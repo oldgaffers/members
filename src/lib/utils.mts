@@ -107,8 +107,8 @@ export function distanceInNM(a: any, b: any) {
   return Math.floor(d);
 }
 
-export function distanceFormatter(value: number, unit: string = 'nm'): string {
-  if (value == null) {
+export function distanceFormatter(value: number?, unit: string): string {
+  if (value === null) {
     return '?';
   }
   if (value === UNKNOWN_DISTANCE) {
