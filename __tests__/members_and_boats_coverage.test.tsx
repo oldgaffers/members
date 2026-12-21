@@ -86,6 +86,19 @@ describe('MembersAndBoats unit coverage', () => {
     // expect(document.querySelector('[data-role="editor"]')).toBeInTheDocument();
   });
 
+  test('prevents the datagrid root copy event', () => {
+    render(<MembersAndBoats members={[]} boats={[]} />);
+    const event = {
+      preventDefault: vi.fn(),
+      stopPropagation: vi.fn(),
+    };
+
+    gridState.props.slotProps.root.onCopy(event);
+
+    expect(event.preventDefault).toHaveBeenCalledOnce();
+    expect(event.stopPropagation).toHaveBeenCalledOnce();
+  });
+
   test('derives member areas for known, additional, and unknown interests', () => {
     const members = [
       member({ id: 7, interests: [] }),
