@@ -144,6 +144,12 @@ export default function MembersAndBoats({
           columns={columns}
           showToolbar
           slotProps={{
+            root: {
+              onCopy: (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+              },
+            },
             toolbar: {
               csvOptions: {
                 disableToolbarButton: !officerColumns,
@@ -154,7 +160,6 @@ export default function MembersAndBoats({
               printOptions: { disableToolbarButton: true },
             },
           }}
-          clipboardOptions: { disableToolbarButton: true },
           autoHeight
           initialState={{
             columns: {
