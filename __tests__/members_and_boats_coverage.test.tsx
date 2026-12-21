@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 const helpers = vi.hoisted(() => ({
   areaAbbreviation: vi.fn((area: string | undefined) => area === 'Solent' ? 'SO' : ''),
-  distanceFormatterNm: vi.fn((value: number) => (value===99999) ? '?' : `${value} nm`),
+  distanceFormatterNm: vi.fn((value: number) => (value===null) ? '?' : `${value} nm`),
 }));
 
 vi.mock('@mui/material', async () => ({
