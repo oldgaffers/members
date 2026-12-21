@@ -8,7 +8,7 @@ const helpers = vi.hoisted(() => ({
   ownerValueGetter: vi.fn((row: any) => row?.owners?.[0]?.lastname || ''),
   areaAbbreviation: vi.fn((area: string | undefined) => area === 'Solent' ? 'SO' : ''),
   distanceInNM: vi.fn((_from: unknown, _to: unknown) => 321),
-  distanceFormatter: vi.fn((value: number) => value ? `${value} nm` : '?'),
+  distanceFormatterNm: vi.fn((value: number) => value ? `${value} nm` : '?'),
   boatUrl: vi.fn((ogaNo: number) => `https://register.test/boat/${ogaNo}`),
 }));
 
@@ -56,7 +56,7 @@ vi.mock('../src/lib/membership.mts', () => ({
 
 vi.mock('../src/lib/utils.mts', () => ({
   distanceInNM: helpers.distanceInNM,
-  distanceFormatter: helpers.distanceFormatter,
+  distanceFormatterNm: helpers.distanceFormatterNm,
 }));
 
 import BoatsAndOwners, {
