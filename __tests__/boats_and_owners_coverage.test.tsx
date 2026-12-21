@@ -145,6 +145,7 @@ describe('BoatsAndOwners component', () => {
     expect(gridState.props.rows).toEqual([]);
     expect(gridState.props.getRowId({ oga_no: 42 })).toBe(42);
     expect(gridState.props.initialState.sorting.sortModel).toEqual([{ field: 'name', sort: 'asc' }]);
+});
 
   test('mutates boat areas and passes proximity and base configuration', () => {
     const boats = [boat(), boat({ oga_no: 43, owners: [{ lastname: 'Hopper', area: 'Unknown' }] })];
