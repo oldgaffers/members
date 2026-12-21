@@ -7,7 +7,7 @@ import MailIcon from "@mui/icons-material/Mail";
 import { Member, areaAbbreviation } from './lib/membership.mts';
 import { Boat } from './lib/boatregister-api.mts';
 import { UNKNOWN_DISTANCE, distanceFormatter /*, phoneGetter*/ } from './lib/utils.mts';
-// import RoleRestricted from './RoleRestricted';
+import RoleRestricted from './RoleRestricted';
 import { Box } from '@mui/material';
 import { ContactHelper } from './Contact';
 import { useState } from 'react';
