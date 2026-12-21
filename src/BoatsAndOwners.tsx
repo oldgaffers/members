@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import Typography from '@mui/material/Typography';
-import { DataGrid, GridToolbarContainer, GridToolbarFilterButton, GridCellModes, GridColDef, GridRenderCellParams, GridTreeNodeWithRender, GridToolbarExport, GridCsvExportOptions, GridRowParams, GridActionsCellItem } from '@mui/x-data-grid';
+import { DataGrid, GridCellModes, GridColDef, GridRenderCellParams, GridTreeNodeWithRender, GridRowParams, GridActionsCellItem } from '@mui/x-data-grid';
 import { Box } from '@mui/material';
 import MailIcon from "@mui/icons-material/Mail";
 import ReadMoreIcon from '@mui/icons-material/ReadMore';
@@ -8,24 +8,9 @@ import { Boat, boatUrl } from './lib/boatregister-api.mts';
 import { ownerValueGetter } from './lib/ownership.mts';
 import { areaAbbreviation } from './lib/membership.mts';
 import { distanceFormatterNm, distanceInNM } from './lib/utils.mts';
-import RoleRestricted from './RoleRestricted';
 import { ContactHelper } from './Contact';
 
-export function CustomToolbar() {
-  const options: GridCsvExportOptions = {
-    fields: ['name', 'oga_no', 'owners', 'home_port', 'area', 'generic_type', 'updated_at'],
-    fileName: 'ogaboats',
-    utf8WithBom: true, // navigator.platform.toUpperCase().indexOf('WIN') >= 0,
-  };
-  return (
-    <GridToolbarContainer>
-      <GridToolbarFilterButton />
-      <RoleRestricted role='editor'>
-        <GridToolbarExport csvOptions={options} />
-      </RoleRestricted>
-    </GridToolbarContainer>
-  );
-}
+
 
 export function CustomNoRowsOverlay() {
   return <Box sx={{ marginTop: 2, textAlign: 'center' }}>Please Wait</Box>
@@ -123,7 +108,8 @@ export const columns = (
 export default function BoatsAndOwners({
   boats = [],
   proximityTo,
-}: { boats: Boat[], proximityTo?: { lat: number, lng: number } }) {
+  allowExports = false,
+}: { boats: Boat[], proximityTo?: { lat: number, lng: number }, allowExports: boolean}) {
   const [cellModesModel, setCellModesModel] = useState({});
   const [open, setOpen] = useState(false);
   const [contact, setContact] = useState<number>(0);
@@ -192,7 +178,25 @@ export default function BoatsAndOwners({
         getRowId={(row) => row.oga_no}
         rows={boats}
         columns={columns(false, false, true, proximityTo, handleContact)}
-        slots={{ toolbar: CustomToolbar, noRowsOverlay: CustomNoRowsOverlay }}
+        slots={{ noRowsOverlay: CustomNoRowsOverlay }}
+showToolbar
+        slotProps={{
+          root: {
+            onCopy: (event) => {
+              event.preventDefault();
+              event.stopPropagation();
+            },
+          },
+          toolbar: {
+            csvOptions: {
+              disableToolbarButton: !allowExport,
+              fields: ['name', 'oga_no', 'owners', 'home_port', 'area', 'generic_type', 'updated_at'],
+              fileName: 'ogaboats',
+              utf8WithBom: true,
+            },
+            printOptions: { disableToolbarButton: true },
+          },
+        }}
         autoHeight
         initialState={{ sorting: { sortModel: [{ field: 'name', sort: 'asc' }] } }}
       />
