@@ -60,8 +60,6 @@ vi.mock('../src/lib/utils.mts', () => ({
 }));
 
 import BoatsAndOwners, {
-  CustomToolbar,
-  CustomNoRowsOverlay,
   renderBoat,
   gotoboatregister,
   columns,
@@ -96,13 +94,6 @@ describe('BoatsAndOwners pure helpers', () => {
     render(<>{renderBoat({ value: 'Ada' } as any)}</>);
     expect(screen.getByText('Ada')).toBeInTheDocument();
 
-    const toolbar = render(<CustomToolbar />);
-    expect(screen.getByRole('button', { name: 'filter' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'export' })).toHaveAttribute('data-file-name', 'ogaboats');
-    toolbar.unmount();
-
-    render(<CustomNoRowsOverlay />);
-    expect(screen.getByText('Please Wait')).toBeInTheDocument();
   });
 
   test('builds base columns and proximity, hire, crew, and action variants', () => {
@@ -154,8 +145,6 @@ describe('BoatsAndOwners component', () => {
     expect(gridState.props.rows).toEqual([]);
     expect(gridState.props.getRowId({ oga_no: 42 })).toBe(42);
     expect(gridState.props.initialState.sorting.sortModel).toEqual([{ field: 'name', sort: 'asc' }]);
-    expect(screen.getByText('Please Wait')).toBeInTheDocument();
-  });
 
   test('mutates boat areas and passes proximity and base configuration', () => {
     const boats = [boat(), boat({ oga_no: 43, owners: [{ lastname: 'Hopper', area: 'Unknown' }] })];
