@@ -10,12 +10,6 @@ import { areaAbbreviation } from './lib/membership.mts';
 import { distanceFormatterNm, distanceInNM } from './lib/utils.mts';
 import { ContactHelper } from './Contact';
 
-
-
-export function CustomNoRowsOverlay() {
-  return <Box sx={{ marginTop: 2, textAlign: 'center' }}>Please Wait</Box>
-}
-
 export function renderBoat(params: GridRenderCellParams<Boat, any, any, GridTreeNodeWithRender>) {
   return (<Typography variant="body2" sx={{ fontStyle: 'italic' }}>{params.value}</Typography>);
 }
@@ -178,14 +172,18 @@ export default function BoatsAndOwners({
         getRowId={(row) => row.oga_no}
         rows={boats}
         columns={columns(false, false, true, proximityTo, handleContact)}
-        slots={{ noRowsOverlay: CustomNoRowsOverlay }}
-showToolbar
+        showToolbar
+        loading
         slotProps={{
           root: {
             onCopy: (event) => {
               event.preventDefault();
               event.stopPropagation();
             },
+          },
+          loadingOverlay: {
+            variant: 'linear-progress',
+            noRowsVariant: 'skeleton',
           },
           toolbar: {
             csvOptions: {
