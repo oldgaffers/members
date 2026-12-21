@@ -6,7 +6,7 @@ import { DataGrid, GridColDef, GridRenderCellParams, GridToolbarContainer, GridT
 import MailIcon from "@mui/icons-material/Mail";
 import { Member, areaAbbreviation } from './lib/membership.mts';
 import { Boat } from './lib/boatregister-api.mts';
-import { UNKNOWN_DISTANCE, distanceFormatterNm } from './lib/utils.mts';
+import { distanceFormatterNm } from './lib/utils.mts';
 import RoleRestricted from './RoleRestricted';
 import { Box } from '@mui/material';
 import { ContactHelper } from './Contact';
@@ -115,7 +115,6 @@ export default function MembersAndBoats({
     {
       field: 'proximity',
       headerName: 'Proximity',
-      valueGetter: (_value, row) => row.proximity || UNKNOWN_DISTANCE,
       valueFormatter: distanceFormatterNm,
     },
     {
