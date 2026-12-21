@@ -107,7 +107,7 @@ export function distanceInNM(a: any, b: any) {
   return Math.floor(d);
 }
 
-export function distanceFormatter(value: number?, unit: string): string {
+export function distanceFormatter(value: number| undefined, unit: string): string {
   if (value === null) {
     return '?';
   }
@@ -117,10 +117,10 @@ export function distanceFormatter(value: number?, unit: string): string {
   return `${value} ${unit}`;
 }
 
-export function distanceFormatterNm(value: number): string {
+export function distanceFormatterNm(value: number| undefined): string {
   return distanceFormatter(value, 'nm');
 }
 
-export function distanceFormatterKm(value: number): string {
+export function distanceFormatterKm(value: number| undefined): string {
   return distanceFormatter(value, 'km');
 }
