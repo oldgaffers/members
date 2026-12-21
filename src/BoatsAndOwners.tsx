@@ -7,7 +7,7 @@ import ReadMoreIcon from '@mui/icons-material/ReadMore';
 import { Boat, boatUrl } from './lib/boatregister-api.mts';
 import { ownerValueGetter } from './lib/ownership.mts';
 import { areaAbbreviation } from './lib/membership.mts';
-import { distanceFormatter, distanceInNM } from './lib/utils.mts';
+import { distanceFormatterNm, distanceInNM } from './lib/utils.mts';
 import RoleRestricted from './RoleRestricted';
 import { ContactHelper } from './Contact';
 
@@ -75,7 +75,7 @@ export const columns = (
       valueGetter: (value: any): number => {
         return distanceInNM(proximityTo, value);
       },
-      valueFormatter: distanceFormatter,
+      valueFormatter: distanceFormatterNm,
     });
   }
   col.push({ field: 'area', headerName: 'Area' });
