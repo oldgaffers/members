@@ -18,7 +18,7 @@ type MembersAndBoatsProps = {
   officerColumns?: boolean,
 }
 
-function CustomToolbar() {
+export function CustomToolbar() {
   return (
     <GridToolbarContainer>
       <GridToolbarFilterButton/>
@@ -139,7 +139,19 @@ export default function MembersAndBoats({
         <DataGrid
           rows={members2}
           columns={columns}
-          slots={{ toolbar: CustomToolbar }}
+          showToolbar
+          slotProps={{
+            toolbar: {
+              csvOptions: {
+                disableToolbarButton: !officerColumns,
+                fields: ['lastname', 'name', 'member', 'telephone', 'town', 'boat', 'area', 'smallboats', 'younger_member'],
+                fileName: 'ogamembers',
+                utf8WithBom: true,
+              },
+              printOptions: { disableToolbarButton: true },
+              clipboardOptions: { disableToolbarButton: true },
+            },
+          }}
           autoHeight
           initialState={{
             columns: {
