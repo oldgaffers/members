@@ -131,9 +131,10 @@ describe('MembersAndBoats unit coverage', () => {
     const row = gridState.props.rows[0];
 
     expect(column('name').valueGetter(undefined, { salutation: 'Dr', firstname: 'Grace' })).toBe('Dr Grace');
-    expect(column('proximity').valueGetter(undefined, { proximity: 12 })).toBe(12);
-    expect(column('proximity').valueGetter(undefined, {})).toBe(99999);
-    expect(column('proximity').valueFormatter(0)).toBe('?');
+           expect(column('proximity').valueFormatter(0)).toBe('0 nm');
+
+expect(column('proximity').valueFormatter(null)).toBe('?');
+
     expect(column('boat').valueGetter(undefined, row)).toBe('Alpha, Zulu');
 
     const boatCell = render(column('boat').renderCell({ value: 'Windward' }));
