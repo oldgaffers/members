@@ -187,7 +187,7 @@ export default function BoatsAndOwners({
           },
           toolbar: {
             csvOptions: {
-              disableToolbarButton: !allowExport,
+              disableToolbarButton: !allowExports,
               fields: ['name', 'oga_no', 'owners', 'home_port', 'area', 'generic_type', 'updated_at'],
               fileName: 'ogaboats',
               utf8WithBom: true,
