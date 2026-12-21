@@ -1,12 +1,12 @@
 import Typography from '@mui/material/Typography';
-import { DataGrid, GridColDef, GridRenderCellParams, GridToolbarContainer, GridToolbarExport, GridToolbarFilterButton, GridCsvExportOptions,
+import { DataGrid, GridColDef, GridRenderCellParams, GridToolbarContainer, GridToolbarExport, GridToolbarFilterButton,
  GridTreeNodeWithRender, GridActionsCellItem, GridRowParams } from '@mui/x-data-grid';
 // import { Toolbar, ToolbarButton } from '@mui/x-data-grid';
 // import Contact from './Contact';
 import MailIcon from "@mui/icons-material/Mail";
 import { Member, areaAbbreviation } from './lib/membership.mts';
 import { Boat } from './lib/boatregister-api.mts';
-import { UNKNOWN_DISTANCE, distanceFormatter /*, phoneGetter*/ } from './lib/utils.mts';
+import { UNKNOWN_DISTANCE, distanceFormatterNm } from './lib/utils.mts';
 import RoleRestricted from './RoleRestricted';
 import { Box } from '@mui/material';
 import { ContactHelper } from './Contact';
@@ -103,9 +103,6 @@ export default function MembersAndBoats({
       flex: 3,
     },
     { field: 'member', headerName: 'No' },
-    /*{
-      field: 'telephone', headerName: 'Telephone', valueGetter: phoneGetter, flex: 3,
-    },*/
     {
       headerName: 'Contact',
       field: 'actions',
@@ -119,7 +116,7 @@ export default function MembersAndBoats({
       field: 'proximity',
       headerName: 'Proximity',
       valueGetter: (_value, row) => row.proximity || UNKNOWN_DISTANCE,
-      valueFormatter: distanceFormatter,
+      valueFormatter: distanceFormatterNm,
     },
     {
       field: 'boat',
