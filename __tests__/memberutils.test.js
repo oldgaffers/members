@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import {
   distanceFormatter,
+  distanceFormatterNm,
   distanceFormatterKm,
   distanceInNM,
   emailIndication,
@@ -41,9 +42,9 @@ describe('utility formatters', () => {
     expect(distanceInNM({ lat: 1, lng: 1 }, undefined)).toBe(UNKNOWN_DISTANCE);
     expect(distanceInNM({ lat: 51.5, lng: -0.1 }, { lat: 51.5, lng: -0.1 })).toBe(0);
     expect(distanceFormatter(UNKNOWN_DISTANCE)).toBe('?');
-    expect(distanceFormatter(12)).toBe('12 nm');
-    expect(distanceFormatter(0)).toBe('0 nm');
-    expect(distanceFormatter(12, 'm')).toBe('12 m');
+    expect(distanceFormatter(12, 'm')).toBe('12 m')
+    expect(distanceFormatterNm(12)).toBe('12 nm');
+    expect(distanceFormatterNm(0)).toBe('0 nm');
     expect(distanceFormatterKm(12)).toBe('12 km');
     expect(distanceFormatterKm(0)).toBe('0 km');
   });
