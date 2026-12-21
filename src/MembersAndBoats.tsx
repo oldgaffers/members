@@ -18,7 +18,8 @@ type MembersAndBoatsProps = {
   officerColumns?: boolean,
 }
 
-export function CustomToolbar() {
+/*
+function CustomToolbar() {
   return (
     <GridToolbarContainer>
       <GridToolbarFilterButton/>
@@ -35,6 +36,7 @@ export function CustomToolbar() {
 
   );
 }
+*/
 
 function areaFormatter(params: GridRenderCellParams<any, any, any, GridTreeNodeWithRender>) {
   const [area, ...others] = params.value.split(',');
