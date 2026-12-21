@@ -107,22 +107,13 @@ export function distanceInNM(a: any, b: any) {
   return Math.floor(d);
 }
 
-export function distanceFormatter(value: number) {
+export function distanceFormatter(value: number, unit: string = 'nm'): string {
   if (value === UNKNOWN_DISTANCE) {
     return '?';
   }
-  if (value) {
-    return `${value} nm`;
-  }
-  return '?';
+  return `${value} ${unit}`;
 }
 
 export function distanceFormatterKm(value: number): string {
-  if (value) {
-    return '?';
-  }
-  if (value === UNKNOWN_DISTANCE) {
-    return '?';
-  }
-  return `${value} km`;
+  return distanceFormatter(value, 'km');
 }
