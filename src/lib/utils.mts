@@ -89,14 +89,12 @@ export function phoneGetter({ row }: { row: Member }) {
   return `*** M: ${row.mobile} T: ${row.telephone} ***`;
 }
 
-export const UNKNOWN_DISTANCE = 99999;
-
 export function distanceInNM(a: any, b: any) {
   if (!a) {
-    return UNKNOWN_DISTANCE;
+    return Infinity;
   }
   if (!b) {
-    return UNKNOWN_DISTANCE;
+    return Infinity;
   }
   const from = [a.longitude ?? a.lng, a.latitude ?? a.lat];  
   const to = [b.longitude ?? b.lng, b.latitude ?? b.lat];  
@@ -111,7 +109,7 @@ export function distanceFormatter(value: number| undefined, unit: string): strin
   if (value === null) {
     return '?';
   }
-  if (value === UNKNOWN_DISTANCE) {
+  if (value === Infinity) {
     return '?';
   }
   return `${value} ${unit}`;

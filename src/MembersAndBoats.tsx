@@ -1,13 +1,10 @@
 import Typography from '@mui/material/Typography';
 import { DataGrid, GridColDef, GridRenderCellParams,
- // GridToolbarContainer, GridToolbarExport, GridToolbarFilterButton,
  GridTreeNodeWithRender, GridActionsCellItem, GridRowParams } from '@mui/x-data-grid';
-// import Contact from './Contact';
 import MailIcon from "@mui/icons-material/Mail";
 import { Member, areaAbbreviation } from './lib/membership.mts';
 import { Boat } from './lib/boatregister-api.mts';
 import { distanceFormatterNm } from './lib/utils.mts';
-// import RoleRestricted from './RoleRestricted';
 import { Box } from '@mui/material';
 import { ContactHelper } from './Contact';
 import { useState } from 'react';
@@ -18,26 +15,6 @@ type MembersAndBoatsProps = {
   components?: any,
   officerColumns?: boolean,
 }
-
-/*
-function CustomToolbar() {
-  return (
-    <GridToolbarContainer>
-      <GridToolbarFilterButton/>
-       <RoleRestricted role='editor'>
-        <GridToolbarExport csvOptions={
-        {
-          fields: ['lastname', 'name', 'member', 'telephone', 'town', 'boat', 'area', 'smallboats', 'younger_member'],
-          fileName: 'ogamembers',
-          utf8WithBom: true, // navigator.platform.toUpperCase().indexOf('WIN') >= 0,
-         }
-        }/>
-      </RoleRestricted>
-    </GridToolbarContainer>
-
-  );
-}
-*/
 
 function areaFormatter(params: GridRenderCellParams<any, any, any, GridTreeNodeWithRender>) {
   const [area, ...others] = params.value.split(',');
@@ -82,7 +59,11 @@ export default function MembersAndBoats({
     setOpen(true);
   }
 
-  const members2 = members.map((m) => {
+  const members2 = members.map((member) => {
+    const m = { ...member };
+    if (m.proximity === null) {
+      m.proximity = Infinity;
+    }
     const main = areaAbbreviation(m.area ?? '');
     const others = (m.interests ?? []).filter((o) => o !== main);
     if (others.length > 0) {
@@ -117,6 +98,7 @@ export default function MembersAndBoats({
     {
       field: 'proximity',
       headerName: 'Proximity',
+      type: 'number',
       valueFormatter: distanceFormatterNm,
     },
     {

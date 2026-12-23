@@ -30,6 +30,8 @@ export interface Member {
   skipper?: SailingProfile
   crewing?: SailingProfile
   town?: string
+  proximity?: number
+  areas?: string
   __typename?: string
 }
 
