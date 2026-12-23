@@ -49,6 +49,7 @@ export const columns = (
   if (proximityTo) {
     col.push({
       field: 'home_location',
+      type: 'number',
       headerName: 'Proximity',
       minWidth: 50,
       valueGetter: (value: any): number => {
