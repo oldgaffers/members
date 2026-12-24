@@ -38,10 +38,10 @@ describe('utility formatters', () => {
   });
 
   test('distance formatters', () => {
-    expect(distanceInNM(undefined, { lat: 1, lng: 1 })).toBe(UNKNOWN_DISTANCE);
-    expect(distanceInNM({ lat: 1, lng: 1 }, undefined)).toBe(UNKNOWN_DISTANCE);
+    expect(distanceInNM(undefined, { lat: 1, lng: 1 })).toBe(Infinity);
+    expect(distanceInNM({ lat: 1, lng: 1 }, undefined)).toBe(Infinity);
     expect(distanceInNM({ lat: 51.5, lng: -0.1 }, { lat: 51.5, lng: -0.1 })).toBe(0);
-    expect(distanceFormatter(UNKNOWN_DISTANCE)).toBe('?');
+    expect(distanceFormatter(Infinity)).toBe('?');
     expect(distanceFormatter(12, 'm')).toBe('12 m')
     expect(distanceFormatterNm(12)).toBe('12 nm');
     expect(distanceFormatterNm(0)).toBe('0 nm');
